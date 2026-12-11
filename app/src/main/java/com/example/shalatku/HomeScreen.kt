@@ -3,6 +3,7 @@ package com.example.shalatku
 import android.content.res.Configuration
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxHeight
@@ -11,8 +12,10 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -31,15 +34,21 @@ fun HomeScreen(
     selectedDay: Int,
     onSelectDay: (Int) -> Unit,
     modifier: Modifier = Modifier,
-    expanded: Boolean = false
+    expanded: Boolean = false,
+    isLoading: Boolean = false,
+    errorMessage: String? = null,
+    reminder: String? = null,
+    onLoad: () -> Unit = {},
+    onLoadWithError: () -> Unit = {},
+    onCancel: () -> Unit = {}
 ) {
     if (expanded) {
         Row(modifier) {
-            PrayerList(prayers, selectedDay, onSelectDay, Modifier.weight(1f))
+            PrayerList(prayers, selectedDay, onSelectDay, isLoading, errorMessage, reminder, onLoad, onLoadWithError, onCancel, Modifier.weight(1f))
             QiblaPlaceholder(Modifier.weight(1f).fillMaxHeight().padding(16.dp))
         }
     } else {
-        PrayerList(prayers, selectedDay, onSelectDay, modifier)
+        PrayerList(prayers, selectedDay, onSelectDay, isLoading, errorMessage, reminder, onLoad, onLoadWithError, onCancel,modifier)
     }
 }
 
@@ -48,6 +57,12 @@ private fun PrayerList(
     prayers: List<Prayer>,
     selectedDay: Int,
     onSelectDay: (Int) -> Unit,
+    isLoading: Boolean,
+    errorMessage: String?,
+    reminder: String?,
+    onLoad: () -> Unit,
+    onLoadWithError: () -> Unit,
+    onCancel: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     LazyColumn(
@@ -57,6 +72,27 @@ private fun PrayerList(
     ) {
         item {
             DateStrip(sampleDays, selectedDay, onSelectDay, Modifier.padding(bottom = 8.dp))
+        }
+        item{
+            Column(
+                modifier = Modifier.padding(horizontal = 16.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp)
+            ){
+                if (isLoading) {
+                    CircularProgressIndicator()
+                }
+                errorMessage?.let { msg ->
+                    Text("Error: $msg", color = MaterialTheme.colorScheme.error)
+                }
+                reminder?.let { r ->
+                    Text(r, style = MaterialTheme.typography.bodySmall)
+                }
+                Row {
+                    Button(onClick = onLoad) { Text("Load") }
+                    Button(onClick = onLoadWithError) { Text("Load (fail)") }
+                    Button(onClick = onCancel) { Text("Cancel") }
+                }
+            }
         }
         item {
             // M11 hierarchy: hero first, then the list, then secondary text.
