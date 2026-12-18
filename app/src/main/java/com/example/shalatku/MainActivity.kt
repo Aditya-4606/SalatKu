@@ -37,6 +37,7 @@ import androidx.navigation.toRoute
 import com.example.shalatku.data.DatabaseProvider
 import com.example.shalatku.ui.theme.ShalatkuTheme
 import androidx.lifecycle.ViewModelProvider
+import com.example.shalatku.data.SalatKuSettingsRepository
 
 // Material "expanded" width breakpoint (M11): at this width or more, Home shows two panes.
 private const val EXPANDED_WIDTH_DP = 840
@@ -57,12 +58,16 @@ class MainActivity : ComponentActivity() {
 @Composable
 fun ShalatkuApp() {
     val context = LocalContext.current
-    val db = remember { DatabaseProvider.getDatabase(context.applicationContext) } // Sesuaikan nama class Database & getInstance
+    val db = remember { DatabaseProvider.getDatabase(context.applicationContext) }
+    val settingsRepository = remember { SalatKuSettingsRepository(context.applicationContext) }
     val viewModel: SalatKuViewModel = viewModel(
         factory = object : ViewModelProvider.Factory {
             override fun <T : ViewModel> create(modelClass: Class<T>): T {
                 @Suppress("UNCHECKED_CAST")
-                return SalatKuViewModel(dao = db.prayerLogDao()) as T // Sesuaikan nama fungsi DAO
+                return SalatKuViewModel(
+                    dao = db.prayerLogDao(),
+                    settingsRepository = settingsRepository
+                ) as T
             }
         }
     )

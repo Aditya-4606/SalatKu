@@ -1,7 +1,7 @@
 {
     "logs": [
         {
-            "outputFile": "com.example.shalatku.app-mergeDebugResources-40:/values-ne/values-ne.xml",
+            "outputFile": "com.example.shalatku.app-mergeDebugResources-43:/values-ne/values-ne.xml",
             "map": [
                 {
                     "source": "C:\\Users\\ADITYA MUHAMMAD\\.gradle\\caches\\9.8.1\\transforms\\68f16b5d3364e441c2f813092df70c02\\transformed\\core-1.19.1\\res\\values-ne\\values-ne.xml",

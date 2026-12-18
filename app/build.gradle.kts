@@ -64,6 +64,8 @@ dependencies {
     implementation(libs.room.runtime)
     implementation(libs.room.ktx)
     ksp(libs.room.compiler)
+    // M22 - Stage 3
+    implementation("androidx.datastore:datastore-preferences:1.1.1")
 
     debugImplementation(libs.androidx.compose.ui.tooling)
 

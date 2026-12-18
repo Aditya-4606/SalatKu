@@ -15,10 +15,12 @@ import java.io.IOException
 //M22
 import com.example.shalatku.data.PrayerLogDao
 import com.example.shalatku.data.PrayerLogEntry
+import com.example.shalatku.data.SalatKuSettingsRepository
 import java.time.LocalDate
 
 class SalatKuViewModel(
     private val dao: PrayerLogDao,
+    private val settingsRepository: SalatKuSettingsRepository,
     private val repository: PrayerRepository = PrayerRepository()
 ) : ViewModel() {
 
@@ -32,6 +34,11 @@ class SalatKuViewModel(
             dao.observeByDate(today).collect { entries ->
                 val done = entries.filter { it.isDone }.map { it.prayerName }
                 _uiState.update { it.copy(donePrayers = done) }
+            }
+        }
+        viewModelScope.launch {
+            settingsRepository.roundSize.collect { size ->
+                _uiState.update { it.copy(roundSize = size) }
             }
         }
     }
@@ -114,5 +121,6 @@ class SalatKuViewModel(
     private fun setRoundSize(size: Int) {
         // HW12 rule: a new target resets the current count but keeps the completed rounds.
         _uiState.update { it.copy(roundSize = size, tasbihCount = 0) }
+        viewModelScope.launch { settingsRepository.setRoundSize(size) }
     }
 }
