@@ -18,10 +18,13 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalContext
+import androidx.lifecycle.ViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavController
@@ -31,7 +34,9 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.toRoute
+import com.example.shalatku.data.DatabaseProvider
 import com.example.shalatku.ui.theme.ShalatkuTheme
+import androidx.lifecycle.ViewModelProvider
 
 // Material "expanded" width breakpoint (M11): at this width or more, Home shows two panes.
 private const val EXPANDED_WIDTH_DP = 840
@@ -50,7 +55,18 @@ class MainActivity : ComponentActivity() {
 
 // Only this composable knows the ViewModel. Screens get values and lambdas.
 @Composable
-fun ShalatkuApp(viewModel: SalatKuViewModel = viewModel()) {
+fun ShalatkuApp() {
+    val context = LocalContext.current
+    val db = remember { DatabaseProvider.getDatabase(context.applicationContext) } // Sesuaikan nama class Database & getInstance
+    val viewModel: SalatKuViewModel = viewModel(
+        factory = object : ViewModelProvider.Factory {
+            override fun <T : ViewModel> create(modelClass: Class<T>): T {
+                @Suppress("UNCHECKED_CAST")
+                return SalatKuViewModel(dao = db.prayerLogDao()) as T // Sesuaikan nama fungsi DAO
+            }
+        }
+    )
+
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
 
     // UI-only state: the rules of the app do not care which tab is open (M12 rule 4).

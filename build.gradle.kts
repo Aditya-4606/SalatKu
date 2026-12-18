@@ -6,4 +6,6 @@ plugins {
     alias(libs.plugins.kotlin.compose) apply false
     //M17
     alias(libs.plugins.kotlin.serialization) apply false
+    //M22
+    alias(libs.plugins.ksp) apply false
 }

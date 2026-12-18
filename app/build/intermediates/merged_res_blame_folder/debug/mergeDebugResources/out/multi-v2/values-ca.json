@@ -1,10 +1,10 @@
 {
     "logs": [
         {
-            "outputFile": "com.example.shalatku.app-mergeDebugResources-36:/values-ca/values-ca.xml",
+            "outputFile": "com.example.shalatku.app-mergeDebugResources-40:/values-ca/values-ca.xml",
             "map": [
                 {
-                    "source": "C:\\Users\\ADITYA MUHAMMAD\\.gradle\\caches\\9.8.1\\transforms\\fcddbadab7d6d1e29c2cbbb86de9bb36\\transformed\\foundation\\res\\values-ca\\values-ca.xml",
+                    "source": "C:\\Users\\ADITYA MUHAMMAD\\.gradle\\caches\\9.8.1\\transforms\\432807fa8c6117e844c2a9092b1f6576\\transformed\\foundation\\res\\values-ca\\values-ca.xml",
                     "from": {
                         "startLines": "2,3,4",
                         "startColumns": "4,4,4",
@@ -21,7 +21,7 @@
                     }
                 },
                 {
-                    "source": "C:\\Users\\ADITYA MUHAMMAD\\.gradle\\caches\\9.8.1\\transforms\\ad62c126f4d8e8ce74598a17dceb4159\\transformed\\ui\\res\\values-ca\\values-ca.xml",
+                    "source": "C:\\Users\\ADITYA MUHAMMAD\\.gradle\\caches\\9.8.1\\transforms\\ccc489504a64eb302f8c014b49388570\\transformed\\ui\\res\\values-ca\\values-ca.xml",
                     "from": {
                         "startLines": "2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21",
                         "startColumns": "4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4",
@@ -38,7 +38,7 @@
                     }
                 },
                 {
-                    "source": "C:\\Users\\ADITYA MUHAMMAD\\.gradle\\caches\\9.8.1\\transforms\\832c2474abffe312f372f95d07b068d2\\transformed\\core-1.19.1\\res\\values-ca\\values-ca.xml",
+                    "source": "C:\\Users\\ADITYA MUHAMMAD\\.gradle\\caches\\9.8.1\\transforms\\68f16b5d3364e441c2f813092df70c02\\transformed\\core-1.19.1\\res\\values-ca\\values-ca.xml",
                     "from": {
                         "startLines": "2,3,4,5,6,7,8,9",
                         "startColumns": "4,4,4,4,4,4,4,4",
@@ -55,7 +55,7 @@
                     }
                 },
                 {
-                    "source": "C:\\Users\\ADITYA MUHAMMAD\\.gradle\\caches\\9.8.1\\transforms\\34c2ac079596e3564759f778f55c72a5\\transformed\\material3\\res\\values-ca\\values-ca.xml",
+                    "source": "C:\\Users\\ADITYA MUHAMMAD\\.gradle\\caches\\9.8.1\\transforms\\67cedc089acc3db1371104ede48533f2\\transformed\\material3\\res\\values-ca\\values-ca.xml",
                     "from": {
                         "startLines": "2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67",
                         "startColumns": "4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4",

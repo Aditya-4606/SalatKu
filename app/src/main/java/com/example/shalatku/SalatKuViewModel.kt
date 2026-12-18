@@ -12,13 +12,29 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import java.io.IOException
+//M22
+import com.example.shalatku.data.PrayerLogDao
+import com.example.shalatku.data.PrayerLogEntry
+import java.time.LocalDate
 
 class SalatKuViewModel(
+    private val dao: PrayerLogDao,
     private val repository: PrayerRepository = PrayerRepository()
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow(SalatKuUiState())
     val uiState: StateFlow<SalatKuUiState> = _uiState.asStateFlow()
+
+    private val today: String get() = LocalDate.now().toString()
+
+    init {
+        viewModelScope.launch {
+            dao.observeByDate(today).collect { entries ->
+                val done = entries.filter { it.isDone }.map { it.prayerName }
+                _uiState.update { it.copy(donePrayers = done) }
+            }
+        }
+    }
 
     private var loadJob: Job? = null
     // M13 CP3: the one public entry point. The six functions below are private.
@@ -64,18 +80,16 @@ class SalatKuViewModel(
     }
 
     private fun togglePrayer(name: String) {
-        _uiState.update { state ->
-            val done = if (name in state.donePrayers) {
-                state.donePrayers - name
-            } else {
-                state.donePrayers + name
-            }
-            state.copy(donePrayers = done)
+        val isCurrentlyDone = _uiState.value.donePrayers.contains(name)
+        viewModelScope.launch {
+            dao.upsert(PrayerLogEntry(prayerName = name, date = today, isDone = !isCurrentlyDone))
         }
     }
 
     private fun clearPrayers() {
-        _uiState.update { it.copy(donePrayers = emptyList()) }
+        viewModelScope.launch {
+            dao.clearDate(today)
+        }
     }
 
     private fun selectDay(index: Int) {
