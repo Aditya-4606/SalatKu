@@ -56,6 +56,9 @@ dependencies {
     implementation(libs.androidx.compose.material.icons.extended)
     implementation(libs.androidx.navigation.compose)
     implementation(libs.kotlinx.serialization.json)
+    // M22
+    implementation(libs.retrofit)
+    implementation(libs.retrofit.gson)
 
     debugImplementation(libs.androidx.compose.ui.tooling)
 
